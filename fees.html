@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script>
+        function print_out()
+        {
+              window.print();
+        }
+    </script>
+    <style>
+        #main_div
+        {
+            border: solid black 2px;
+            height: 615px;
+            width: 800px;
+            margin-left: 350px;
+            background-color: wheat;
+            text-align: center;
+        }
+        #second_div
+        {
+            border: solid black 2px;
+        }
+        #date
+        {
+            margin-left: 637px;
+            margin-top: 30px;
+        }
+        #name
+        {
+            margin-left: -100px;
+            margin-top: 40px;
+        }
+        #input_type
+        {
+            width: 500px;
+            height: 30px;
+        }
+        #table
+        {
+            border: solid black 2px;
+            width: 450px;
+            height: 188px;
+            margin-left: 190px;
+        }
+        #button
+        {
+            position: absolute;
+            bottom: 40px;
+            left: 720px;
+        }
+    </style>
+    <script>
+        function gst()
+        {
+            // var total_amount = parseInt(document.getElementById("pay_fee").value)
+            // var total_gst_amount = parseInt(document.getElementById("total_gst").value)
+            // var tax = total_amount*total_gst_amount/100;
+            // document.getElementById("gst_total").value = tax;
+            // document.getElementById("cgst").value = tax/2
+            // document.getElementById("sgst").value = tax/2
+            // var final_result = parseInt(total_amount + tax);
+            // document.getElementById("total_fee").value = final_result;
+
+            var total_amount = parseInt(document.getElementById("pay_fee").value)
+            var total_gst_amount = parseInt(document.getElementById("total_gst").value)
+            
+        }
+        $(document).ready(function()
+           {
+                $("#input_type").keypress(function(e)
+                {
+                        var KeyCode = e.which;
+                        if(KeyCode>=65&&KeyCode<=90 || KeyCode>=90 && KeyCode<=122 || KeyCode==32)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                });
+                $("#pay_fee").keypress(function(e)
+                {
+                        var KeyCode = e.which;
+                        if(KeyCode>=48&&KeyCode<=57)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            return false;
+                        }
+                });
+           });
+    </script>
+</head>
+<body onload="print_function()">
+    <div id="main_div">
+        <h1>ABC Institude</h1>
+        <h5>Vijay Nagar Indore M.P (Mob :- 1234567890)</h5>
+        <div id="second_div">
+            <b>RECIPET</b>
+        </div>
+        <div id="date"> Date :- <input type="date"></div><br><br>
+        <div id="name"><b>Name Of Student :- <input id="input_type" type="text" onkeypress="name()"></b></div><br>
+        <div id="table">
+        <div id="main_table"><table border="1px" cellspacing = "0px"></div>
+            <tr>
+                <th>COURSE OFFERRED BY INSTITUTE</th>
+                <th>COURSE FESS</th>
+            </tr>
+            <tr>
+                <td>COURSE</td>
+                <td>
+                    <select>
+                        <option>
+                            SELECT COURSE
+                        </option>
+                        <OPtion>
+                            B.TECH
+                        </OPtion>
+                        <OPtion>
+                            M.TECH
+                        </OPtion>
+                        <OPtion>
+                            BBA
+                        </OPtion>
+                        <OPtion>
+                            MBA
+                        </OPtion>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>PAY FEE</td>
+                <td>
+                    <input id="pay_fee" type="text" onkeypress="pay()">
+                </td>
+                <tr>
+                    <td>
+                        GST INCLUDE <select id="total_gst" onchange="gst()">
+                            <option value="">
+                                GST
+                            </option>
+                            <option value="5">
+                                5%
+                            </option>
+                            <option value="9">
+                                9%
+                            </option>
+                            <option value="18">
+                                18%
+                            </option>
+                        </select>
+                    </td>
+                    <td>
+                        <input id="gst_total" type="text">
+                    </td>
+                </tr>
+                <td>
+                    CGST (%)
+                </td>
+                <td>
+                    <input id="cgst" type="text">
+                </td>
+            </tr>
+            <td>
+                SGST (%)
+            </td>
+            <td>
+                <input id="sgst" type="text">
+            </td>
+            <tr>
+                <td>
+                    TOTAL FEE INCLUDING TAX
+                </td>
+                <td>
+                    <input id="total_fee" type="text">
+                </td>
+            </tr>
+        </table>
+        </div><br><br><br>
+        <button id="button" onclick="print_out()">PRINT RECIEPT </button>
+    </div>
+</body>
+</html>
